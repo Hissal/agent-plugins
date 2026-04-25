@@ -1,11 +1,13 @@
-# hissal-plugins
+# claude-plugins
 
 Hissal's collection of custom plugins for [Claude Code](https://docs.claude.com/en/docs/claude-code).
+
+> The repo is `claude-plugins`; the marketplace it exposes is named **`hissal-plugins`** (the part after `@` when installing).
 
 ## Install the marketplace
 
 ```
-/plugin marketplace add Hissal/hissal-plugins
+/plugin marketplace add Hissal/claude-plugins
 ```
 
 Then install any plugin from it:
