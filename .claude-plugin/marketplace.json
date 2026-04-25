@@ -1,0 +1,27 @@
+{
+  "name": "hissal-plugins",
+  "owner": {
+    "name": "Hissal",
+    "url": "https://github.com/Hissal"
+  },
+  "metadata": {
+    "description": "Hissal's custom Claude Code plugins.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "repo-setup",
+      "source": "./plugins/repo-setup",
+      "description": "Guided project repo setup. Creates folder structure, config files, AI context files, and handles git init + remote. Supports Unity and C#/.NET presets.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Hissal",
+        "url": "https://github.com/Hissal"
+      },
+      "homepage": "https://github.com/Hissal/hissal-plugins/tree/main/plugins/repo-setup",
+      "license": "MIT",
+      "category": "scaffolding",
+      "tags": ["scaffolding", "git", "setup", "unity", "dotnet"]
+    }
+  ]
+}

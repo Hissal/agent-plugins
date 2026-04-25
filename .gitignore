@@ -1,0 +1,28 @@
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs / temp
+*.log
+*.tmp
+.cache/
+
+# Node (if any plugin tooling shows up later)
+node_modules/
+
+# Python (likewise)
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Local-only Claude session artifacts
+.claude/
