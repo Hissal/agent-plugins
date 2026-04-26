@@ -1,19 +1,27 @@
 # claude-plugins
 
-Hissal's collection of custom plugins for [Claude Code](https://docs.claude.com/en/docs/claude-code).
+Hissal's collection of custom plugins for [Claude Code](https://docs.claude.com/en/docs/claude-code), [OpenAI Codex CLI](https://developers.openai.com/codex/cli), and [GitHub Copilot CLI](https://github.com/features/copilot/cli).
 
 > The repo is `claude-plugins`; the marketplace it exposes is named **`hissal-plugins`** (the part after `@` when installing).
 
 ## Install the marketplace
 
+**Claude Code:**
 ```
 /plugin marketplace add Hissal/claude-plugins
-```
-
-Then install any plugin from it:
-
-```
 /plugin install <plugin-name>@hissal-plugins
+```
+
+**Codex CLI:**
+```
+codex marketplace add Hissal/claude-plugins
+codex plugin install <plugin-name>@hissal-plugins
+```
+
+**Copilot CLI:**
+```
+copilot plugin marketplace add Hissal/claude-plugins
+copilot plugin install <plugin-name>@hissal-plugins
 ```
 
 ## Plugins
@@ -26,11 +34,14 @@ Then install any plugin from it:
 
 ```
 .
-├── .claude-plugin/
-│   └── marketplace.json     # marketplace manifest — lists every plugin
+├── .claude-plugin/marketplace.json   # Claude Code marketplace index
+├── .codex-plugin/marketplace.json    # Codex CLI marketplace index
+├── marketplace.json                  # Copilot CLI marketplace index
 ├── plugins/
-│   └── repo-setup/          # one folder per plugin
+│   └── <plugin-name>/
 │       ├── .claude-plugin/plugin.json
+│       ├── .codex-plugin/plugin.json
+│       ├── plugin.json               # Copilot CLI manifest
 │       ├── skills/
 │       └── README.md
 ├── LICENSE
@@ -39,10 +50,7 @@ Then install any plugin from it:
 
 ## Adding a new plugin
 
-1. Create `plugins/<name>/` with a `.claude-plugin/plugin.json` manifest.
-2. Add skills under `plugins/<name>/skills/<skill-name>/SKILL.md` (and optionally `commands/`, `agents/`, `hooks/`).
-3. Add a corresponding entry to `.claude-plugin/marketplace.json` with `"source": "./plugins/<name>"`.
-4. Commit and push.
+See [CLAUDE.md](./CLAUDE.md) for the full step-by-step workflow and checklists.
 
 ## License
 

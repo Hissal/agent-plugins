@@ -1,0 +1,19 @@
+{
+  "name": "hissal-plugins",
+  "description": "Hissal's custom GitHub Copilot CLI plugins.",
+  "version": "1.0.0",
+  "owner": {
+    "name": "Hissal",
+    "url": "https://github.com/Hissal"
+  },
+  "plugins": [
+    {
+      "name": "repo-setup",
+      "description": "Guided project repo setup. Creates folder structure, config files, AI context files, and handles git init + remote. Supports Unity and C#/.NET presets.",
+      "version": "1.0.0",
+      "path": "./plugins/repo-setup",
+      "license": "MIT",
+      "keywords": ["scaffolding", "git", "setup", "unity", "dotnet"]
+    }
+  ]
+}
