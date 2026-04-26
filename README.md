@@ -1,27 +1,27 @@
-# claude-plugins
+# agent-plugins
 
 Hissal's collection of custom plugins for [Claude Code](https://docs.claude.com/en/docs/claude-code), [OpenAI Codex CLI](https://developers.openai.com/codex/cli), and [GitHub Copilot CLI](https://github.com/features/copilot/cli).
 
-> The repo is `claude-plugins`; the marketplace it exposes is named **`hissal-plugins`** (the part after `@` when installing).
+> The repo is `agent-plugins`; the marketplace it exposes is named **`hissal`** (the part after `@` when installing).
 
 ## Install the marketplace
 
 **Claude Code:**
 ```
-/plugin marketplace add Hissal/claude-plugins
-/plugin install <plugin-name>@hissal-plugins
+/plugin marketplace add Hissal/agent-plugins
+/plugin install <plugin-name>@hissal
 ```
 
 **Codex CLI:**
 ```
-codex marketplace add Hissal/claude-plugins
-codex plugin install <plugin-name>@hissal-plugins
+codex marketplace add Hissal/agent-plugins
+codex plugin install <plugin-name>@hissal
 ```
 
 **Copilot CLI:**
 ```
-copilot plugin marketplace add Hissal/claude-plugins
-copilot plugin install <plugin-name>@hissal-plugins
+copilot plugin marketplace add Hissal/agent-plugins
+copilot plugin install <plugin-name>@hissal
 ```
 
 ## Plugins

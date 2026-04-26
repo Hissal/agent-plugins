@@ -1,5 +1,5 @@
 {
-  "name": "hissal-plugins",
+  "name": "hissal",
   "owner": {
     "name": "Hissal",
     "url": "https://github.com/Hissal"
@@ -18,7 +18,7 @@
         "name": "Hissal",
         "url": "https://github.com/Hissal"
       },
-      "homepage": "https://github.com/Hissal/claude-plugins/tree/main/plugins/repo-setup",
+      "homepage": "https://github.com/Hissal/agent-plugins/tree/main/plugins/repo-setup",
       "license": "MIT",
       "category": "scaffolding",
       "tags": ["scaffolding", "git", "setup", "unity", "dotnet"]

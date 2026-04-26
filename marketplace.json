@@ -1,5 +1,5 @@
 {
-  "name": "hissal-plugins",
+  "name": "hissal",
   "description": "Hissal's custom GitHub Copilot CLI plugins.",
   "version": "1.0.0",
   "owner": {

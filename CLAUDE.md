@@ -1,4 +1,4 @@
-# CLAUDE.md — Agent Guide for `claude-plugins`
+# CLAUDE.md — Agent Guide for `agent-plugins`
 
 This file is for agents working in this repo. Read it fully before making changes.
 
@@ -8,8 +8,8 @@ This file is for agents working in this repo. Read it fully before making change
 
 A multi-platform plugin marketplace distributed via GitHub. The same plugins work across **Claude Code**, **OpenAI Codex CLI**, and **GitHub Copilot CLI**. Skills (SKILL.md files) are cross-platform and shared. Only the plugin manifests and marketplace indexes differ per platform.
 
-Repo name: `claude-plugins`  
-Marketplace name: `hissal-plugins`  
+Repo name: `agent-plugins`  
+Marketplace name: `hissal`  
 Owner: Hissal — https://github.com/Hissal
 
 ---
@@ -94,8 +94,8 @@ Add any supporting reference files under `skills/<skill-name>/references/`.
     "name": "Hissal",
     "url": "https://github.com/Hissal"
   },
-  "homepage": "https://github.com/Hissal/claude-plugins/tree/main/plugins/<plugin-name>",
-  "repository": "https://github.com/Hissal/claude-plugins",
+  "homepage": "https://github.com/Hissal/agent-plugins/tree/main/plugins/<plugin-name>",
+  "repository": "https://github.com/Hissal/agent-plugins",
   "license": "MIT"
 }
 ```
@@ -110,8 +110,8 @@ Add any supporting reference files under `skills/<skill-name>/references/`.
     "name": "Hissal",
     "url": "https://github.com/Hissal"
   },
-  "homepage": "https://github.com/Hissal/claude-plugins/tree/main/plugins/<plugin-name>",
-  "repository": "https://github.com/Hissal/claude-plugins",
+  "homepage": "https://github.com/Hissal/agent-plugins/tree/main/plugins/<plugin-name>",
+  "repository": "https://github.com/Hissal/agent-plugins",
   "license": "MIT",
   "keywords": [],
   "skills": "skills/"
@@ -128,8 +128,8 @@ Add any supporting reference files under `skills/<skill-name>/references/`.
     "name": "Hissal",
     "email": "hissalofficial@gmail.com"
   },
-  "homepage": "https://github.com/Hissal/claude-plugins/tree/main/plugins/<plugin-name>",
-  "repository": "https://github.com/Hissal/claude-plugins",
+  "homepage": "https://github.com/Hissal/agent-plugins/tree/main/plugins/<plugin-name>",
+  "repository": "https://github.com/Hissal/agent-plugins",
   "license": "MIT",
   "keywords": [],
   "skills": ["skills/"]
@@ -151,7 +151,7 @@ Add an entry to each of the three marketplace index files.
     "name": "Hissal",
     "url": "https://github.com/Hissal"
   },
-  "homepage": "https://github.com/Hissal/claude-plugins/tree/main/plugins/<plugin-name>",
+  "homepage": "https://github.com/Hissal/agent-plugins/tree/main/plugins/<plugin-name>",
   "license": "MIT",
   "category": "<category>",
   "tags": []
@@ -210,20 +210,20 @@ A version bump checklist:
 
 **Claude Code:**
 ```
-/plugin marketplace add Hissal/claude-plugins
-/plugin install <plugin-name>@hissal-plugins
+/plugin marketplace add Hissal/agent-plugins
+/plugin install <plugin-name>@hissal
 ```
 
 **Codex CLI:**
 ```
-codex marketplace add Hissal/claude-plugins
-codex plugin install <plugin-name>@hissal-plugins
+codex marketplace add Hissal/agent-plugins
+codex plugin install <plugin-name>@hissal
 ```
 
 **Copilot CLI:**
 ```
-copilot plugin marketplace add Hissal/claude-plugins
-copilot plugin install <plugin-name>@hissal-plugins
+copilot plugin marketplace add Hissal/agent-plugins
+copilot plugin install <plugin-name>@hissal
 ```
 
 ---

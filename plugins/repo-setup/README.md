@@ -2,7 +2,7 @@
 
 A guided, interactive plugin for setting up a new project repository from scratch.
 
-Part of the [hissal-plugins](https://github.com/Hissal/claude-plugins) marketplace (repo: `Hissal/claude-plugins`).
+Part of the [hissal](https://github.com/Hissal/agent-plugins) marketplace (repo: `Hissal/agent-plugins`).
 
 ## What it does
 
@@ -36,8 +36,8 @@ Every repo gets:
 ## Installation
 
 ```
-/plugin marketplace add Hissal/claude-plugins
-/plugin install repo-setup@hissal-plugins
+/plugin marketplace add Hissal/agent-plugins
+/plugin install repo-setup@hissal
 ```
 
 ## Usage
