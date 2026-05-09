@@ -5,9 +5,17 @@ const os = require('os');
 
 const VALID_FLAGS = ['on'];
 const MAX_FLAG_BYTES = 32;
-const VALID_LEVELS = ['beginner', 'novice', 'intermediate', 'advanced', 'native'];
-const VALID_DENSITIES = ['always', 'non-trivial', 'complex', 'rare', 'never'];
+const VALID_LEVELS = ['beginner', 'novice', 'intermediate', 'advanced'];
+const VALID_DENSITIES = ['always', 'non-trivial', 'complex', 'rare'];
+const VALID_TARGET_DENSITIES = ['minimal', 'light', 'moderate', 'heavy'];
 const VALID_SENTENCE_GLOSS = ['trailing', 'inline-only', 'both', 'none'];
+
+const LEVEL_DEFAULTS = {
+  beginner:     { targetDensity: 'minimal',  transliterationDensity: 'always',      glossDensity: 'always',      sentenceGlossMode: 'trailing' },
+  novice:       { targetDensity: 'light',    transliterationDensity: 'non-trivial', glossDensity: 'non-trivial', sentenceGlossMode: 'trailing' },
+  intermediate: { targetDensity: 'moderate', transliterationDensity: 'complex',     glossDensity: 'complex',     sentenceGlossMode: 'trailing' },
+  advanced:     { targetDensity: 'heavy',    transliterationDensity: 'rare',        glossDensity: 'rare',        sentenceGlossMode: 'trailing' },
+};
 
 function getConfigDir() {
   if (process.env.XDG_CONFIG_HOME) {
@@ -104,5 +112,6 @@ function readFlag(flagPath) {
 module.exports = {
   getConfigDir, getConfigPath, loadConfig, saveConfig,
   safeWriteFlag, readFlag,
-  VALID_LEVELS, VALID_DENSITIES, VALID_SENTENCE_GLOSS
+  VALID_LEVELS, VALID_DENSITIES, VALID_TARGET_DENSITIES, VALID_SENTENCE_GLOSS,
+  LEVEL_DEFAULTS
 };
