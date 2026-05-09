@@ -46,11 +46,13 @@ const header =
   `- Target language: ${cfg.targetLanguage}\n` +
   `- Script: ${cfg.script}\n` +
   (optLines.length ? `- Script options:\n${optLines.join('\n')}\n` : '') +
-  `- Base level: ${cfg.level}\n` +
+  `- Base level (word-difficulty range): ${cfg.level}\n` +
+  `- Target-language density (output volume): ${cfg.targetDensity}\n` +
   `- Transliteration: ${cfg.transliteration ? (cfg.transliterationName || 'on') : 'off'}\n` +
-  `- Transliteration density: ${cfg.transliterationDensity || 'always'}\n` +
-  `- Gloss density: ${cfg.glossDensity || 'always'}\n` +
-  `- Sentence gloss mode: ${cfg.sentenceGlossMode || 'inline-only'}\n\n`;
+  `- Transliteration density: ${cfg.transliterationDensity}\n` +
+  `- Gloss density: ${cfg.glossDensity}\n` +
+  `- Sentence gloss mode: ${cfg.sentenceGlossMode}\n` +
+  `- Sentence gloss includes transliteration: ${cfg.transliteration && cfg.sentenceGlossTransliteration ? 'yes' : 'no'}\n\n`;
 
 let output = header + skillBody;
 
