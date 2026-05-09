@@ -1,11 +1,14 @@
 # vibe-language-learning (VLL)
 
 Passive language acquisition while you work. VLL weaves your target language
-into normal assistant responses — a few words at beginner, full sentences at
-native — with independently tunable transliteration and English-gloss density.
-Code, commits, errors, identifiers, and technical terms are never touched.
+into normal assistant responses. Two independent dials: `level` bounds the
+word-difficulty range (HSK/CEFR) and `targetDensity` controls how much of each
+response is in the target language — from a single sprinkled word to full
+target-language sentences. Transliteration and English-gloss density are
+tunable independently. Code, commits, errors, identifiers, and technical terms
+are never touched.
 
-## Example (Mandarin, beginner, Pinyin on, both densities = always)
+## Example (Mandarin, beginner level, heavy target-density, Pinyin on, gloss=always)
 
 > This is a 好 (hǎo, good) example. I'll 先写 (xiān xiě, first write) the test. 我会先写测试。 (wǒ huì xiān xiě cèshì; I'll write the test first.)
 
