@@ -152,15 +152,15 @@ Build the final JSON object:
   "targetLanguage": "<from Q1 or existing>",
   "script": "<from Q2 / language flow / existing>",
   "scriptOptions": { "...": "..." },
-  "transliteration": "<bool>",
+  "transliteration": <bool>,
   "transliterationName": "<omit if transliteration false>",
   "level": "<from Q4 or existing>",
   "targetDensity": "<from Q5 / Q7 or existing>",
   "transliterationDensity": "<from Q8 / default / existing>",
   "glossDensity": "<from Q9 / default / existing>",
   "sentenceGlossMode": "<from Q10 / default / existing>",
-  "sentenceGlossTransliteration": "<bool from Q11 / default true>",
-  "onByDefault": "<bool>"
+  "sentenceGlossTransliteration": <bool from Q11 / default true>,
+  "onByDefault": <bool>
 }
 ```
 
