@@ -29,6 +29,7 @@ copilot plugin install <plugin-name>@hissal
 | Plugin | Description |
 |--------|-------------|
 | [repo-setup](./plugins/repo-setup) | Guided project repo setup — folder structure, config files, AI context files, git init. Unity / .NET presets. |
+| [vibe-language-learning](./plugins/vibe-language-learning) | Passive language learning — interleaves your target language into normal responses, with configurable level and density tiers for transliteration and gloss. |
 
 ## Repo layout
 
