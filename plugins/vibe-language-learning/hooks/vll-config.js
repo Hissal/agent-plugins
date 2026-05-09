@@ -40,10 +40,27 @@ function loadConfig() {
     const cfg = JSON.parse(raw);
     if (!cfg || typeof cfg !== 'object') return null;
     if (cfg.configured !== true) return null;
-    if (!VALID_LEVELS.includes(String(cfg.level || '').toLowerCase())) return null;
+
+    let level = String(cfg.level || '').toLowerCase();
+    if (level === 'native') level = 'advanced';
+    if (!VALID_LEVELS.includes(level)) return null;
+    cfg.level = level;
+
+    if (cfg.transliterationDensity === 'never') cfg.transliterationDensity = 'rare';
+    if (cfg.glossDensity === 'never') cfg.glossDensity = 'rare';
+
     if (cfg.transliterationDensity && !VALID_DENSITIES.includes(cfg.transliterationDensity)) return null;
     if (cfg.glossDensity && !VALID_DENSITIES.includes(cfg.glossDensity)) return null;
     if (cfg.sentenceGlossMode && !VALID_SENTENCE_GLOSS.includes(cfg.sentenceGlossMode)) return null;
+    if (cfg.targetDensity && !VALID_TARGET_DENSITIES.includes(cfg.targetDensity)) return null;
+
+    const defaults = LEVEL_DEFAULTS[level];
+    if (!cfg.targetDensity) cfg.targetDensity = defaults.targetDensity;
+    if (!cfg.transliterationDensity) cfg.transliterationDensity = defaults.transliterationDensity;
+    if (!cfg.glossDensity) cfg.glossDensity = defaults.glossDensity;
+    if (!cfg.sentenceGlossMode) cfg.sentenceGlossMode = defaults.sentenceGlossMode;
+    if (typeof cfg.sentenceGlossTransliteration !== 'boolean') cfg.sentenceGlossTransliteration = true;
+
     return cfg;
   } catch (e) {
     return null;
