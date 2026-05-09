@@ -27,7 +27,7 @@
       "name": "vibe-language-learning",
       "source": "./plugins/vibe-language-learning",
       "description": "Passive language learning by interleaving target-language words into normal responses. Configurable language, script, level, and independent transliteration/gloss density tiers.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": {
         "name": "Hissal",
         "url": "https://github.com/Hissal"

@@ -1,7 +1,7 @@
 {
   "name": "vibe-language-learning",
   "description": "Passive language learning by interleaving target-language words into normal responses. Configurable language, script, level, and independent transliteration/gloss density tiers. Toggleable per session.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": {
     "name": "Hissal",
     "email": "hissalofficial@gmail.com"
