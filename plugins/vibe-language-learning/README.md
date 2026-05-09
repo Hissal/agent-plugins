@@ -1,13 +1,16 @@
 # vibe-language-learning (VLL)
 
 Passive language acquisition while you work. VLL weaves your target language
-into normal assistant responses — a few words at beginner, full sentences at
-native — with independently tunable transliteration and English-gloss density.
-Code, commits, errors, identifiers, and technical terms are never touched.
+into normal assistant responses. Two independent dials: `level` bounds the
+word-difficulty range (HSK/CEFR) and `targetDensity` controls how much of each
+response is in the target language — from a single sprinkled word to full
+target-language sentences. Transliteration and English-gloss density are
+tunable independently. Code, commits, errors, identifiers, and technical terms
+are never touched.
 
-## Example (Mandarin, beginner, Pinyin on, both densities = always)
+## Example (Mandarin, beginner level, heavy target-density, Pinyin on, gloss=always)
 
-> This is a 好 (hǎo, good) example. I'll 写 (xiě, write) the test first.
+> This is a 好 (hǎo, good) example. I'll 先写 (xiān xiě, first write) the test. 我会先写测试。 (wǒ huì xiān xiě cèshì; I'll write the test first.)
 
 ## Install
 
@@ -35,10 +38,11 @@ copilot plugin install vibe-language-learning@hissal
 /vll-config
 ```
 
-Phase 1 (basic) asks: language → script → transliteration → level → on-by-default.
+Phase 1 (basic) asks: language → script → transliteration → base level (word-difficulty range) → target-language density → on-by-default.
 
-Phase 2 (advanced, optional) lets you override the per-level defaults for
-transliteration density, gloss density, and sentence-gloss mode.
+Phase 2 (advanced, optional) lets you override target-language density, transliteration density, gloss density, and sentence-gloss mode.
+
+`/vll-config` accepts a mode: `basic` (Phase 1 only), `advanced` (Phase 2 only), `specific` (re-run the current language's flow file), or `help`.
 
 Config is written to:
 - Linux/macOS: `$XDG_CONFIG_HOME/vibe-language-learning/config.json` if set, else `~/.config/vibe-language-learning/config.json`
@@ -50,21 +54,44 @@ Re-run `/vll-config` any time to change settings (the wizard overwrites).
 
 | Command | Effect |
 |---------|--------|
-| `/vll-config` | Run/re-run the configuration wizard |
-| `/vll on` | Activate VLL for this session |
-| `/vll off` | Deactivate VLL for this session |
+| `/vll-config` | Run/re-run the full wizard |
+| `/vll-config basic` | Phase 1 only (no advanced-override prompt) |
+| `/vll-config advanced` | Phase 2 only (override densities and sentence-gloss) |
+| `/vll-config specific` | Re-run only the current language's flow file |
+| `/vll-config help` | Show wizard usage |
+| `/vll` or `/vll help` | Show runtime command help |
+| `/vll on` / `/vll off` | Activate / deactivate for this session |
 | `/vll status` | Show current config and active state |
-| `/vll level <beginner\|novice\|intermediate\|advanced\|native>` | Change level (persists, keeps existing density overrides) |
+| `/vll level <beginner\|novice\|intermediate\|advanced>` | Change word-difficulty range |
+| `/vll target-density <minimal\|light\|moderate\|heavy>` | Change output volume |
+| `/vll transliteration <on\|off>` | Toggle transliteration channel |
+| `/vll transliteration-density <always\|non-trivial\|complex\|rare>` | Change transliteration tier |
+| `/vll gloss-density <always\|non-trivial\|complex\|rare>` | Change gloss tier |
+| `/vll sentence-gloss <trailing\|inline-only\|both\|none>` | Change sentence-gloss mode |
+| `/vll sentence-gloss-translit <on\|off>` | Include transliteration inside trailing/both block (default on) |
+| `/vll on-by-default <yes\|no>` | Toggle session-start auto-activation |
 
-## Levels (word density)
+## Base level (word-difficulty range)
 
-| Level | What you'll see |
-|-------|-----------------|
-| beginner | 2–3 words/response: concrete nouns, common adjectives |
-| novice | 3–5 words/response: + verbs, pronouns, connectors |
-| intermediate | 30–50% of clauses in target language |
-| advanced | 70–80% of content in target language |
-| native | Full target language; English gloss only on rare words |
+`level` bounds **which** words are eligible for replacement. It does NOT decide how much of the response is in the target language — that's `targetDensity`.
+
+| Level | Eligible word range |
+|-------|---------------------|
+| beginner | HSK 1–2 / A1 |
+| novice | HSK 1–4 / A1–B1 |
+| intermediate | HSK 1–6 / A1–C1 |
+| advanced | All vocabulary, including HSK 6+ idioms / C1+ |
+
+## Target-language density (output volume)
+
+| Tier | What you'll see |
+|------|-----------------|
+| minimal | 2–3 target words/response |
+| light | Short phrases and key terms; ~10–30% of content |
+| moderate | Full clauses common; ~30–60% of content |
+| heavy | 70–100% of content; full target-language sentences common |
+
+`level` and `targetDensity` are independent. Try `advanced` + `minimal` (a few hard words sprinkled in) or `beginner` + `heavy` (full sentences but only HSK 1–2 vocabulary).
 
 ## Density tiers (transliteration & gloss, configured separately)
 
@@ -74,27 +101,26 @@ Re-run `/vll-config` any time to change settings (the wizard overwrites).
 | `non-trivial` | skip the most-common words | A2+ | HSK 2+ |
 | `complex` | only complex and above | B2+ | HSK 4+ |
 | `rare` | only rare/idiomatic | C1+ idioms | HSK 6+ idioms |
-| `never` | never | — | — |
 
-Each base level ships sensible defaults (e.g. advanced → `complex`/`complex`,
-native → `rare`/`rare`). Override any of them in Phase 2 of the wizard.
+Defaults per level: beginner → `always`/`always`, novice → `non-trivial`/`non-trivial`, intermediate → `complex`/`complex`, advanced → `rare`/`rare`. Override any of them in Phase 2 of the wizard or with `/vll <field>` at runtime.
 
 ## Sentence-gloss mode (for full target-language sentences)
 
+The trailing block format depends on `sentenceGlossTransliteration` (default `true`):
+
+- on → `<target> (<transliteration>; <english>)` — e.g. `我会先写测试。 (wǒ huì xiān xiě cèshì; I'll write the test first.)`
+- off (or global transliteration off) → `<target> (<english>)`
+
 | Mode | Behavior |
 |------|----------|
-| `trailing` | Keep the target sentence intact; append `(English: …)` after |
-| `inline-only` | Inline-gloss only complex words; no trailing translation |
-| `both` | Both of the above |
+| `trailing` | Keep the target sentence intact; append the trailing block (no `English:` prefix) |
+| `inline-only` | Inline-gloss only complex words; no trailing block |
+| `both` | Inline-gloss complex words AND append the trailing block |
 | `none` | No English at all |
 
 ## Languages out of the box
 
-Mandarin Chinese (Simplified/Traditional, Pinyin), Japanese (mixed kanji+kana
-natural / kana-only / hiragana-only, Romaji, optional kanji-only Romaji),
-Korean (Hangul, Revised Romanization), Spanish, French, plus free-form
-**Other** for any language. Add a new language flow file at
-`flows/<slug>.md` to customize the wizard for it.
+Mandarin Chinese (Simplified/Traditional, Pinyin/Bopomofo), Japanese (mixed kanji+kana natural / kana-only / hiragana-only, Romaji or kana reading, optional kanji-only Romaji), Spanish, French — plus free-form **Other** for any language. Korean is fully supported via Other (its Hangul + Revised-Romanization / McCune–Reischauer flow lives at `flows/korean.md` and is auto-loaded by slug match). Add a new language flow file at `flows/<slug>.md` to customize the wizard for it.
 
 ## Statusline badge (Claude Code)
 

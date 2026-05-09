@@ -18,7 +18,7 @@
     {
       "name": "vibe-language-learning",
       "description": "Passive language learning by interleaving target-language words into normal responses. Configurable language, script, level, and independent transliteration/gloss density tiers.",
-      "version": "1.0.1",
+      "version": "1.1.0",
       "path": "./plugins/vibe-language-learning",
       "license": "MIT",
       "keywords": ["language-learning", "i18n", "translation", "vll"]
