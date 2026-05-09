@@ -22,6 +22,20 @@
       "license": "MIT",
       "category": "scaffolding",
       "tags": ["scaffolding", "git", "setup", "unity", "dotnet"]
+    },
+    {
+      "name": "vibe-language-learning",
+      "source": "./plugins/vibe-language-learning",
+      "description": "Passive language learning by interleaving target-language words into normal responses. Configurable language, script, level, and independent transliteration/gloss density tiers.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Hissal",
+        "url": "https://github.com/Hissal"
+      },
+      "homepage": "https://github.com/Hissal/agent-plugins/tree/main/plugins/vibe-language-learning",
+      "license": "MIT",
+      "category": "language",
+      "tags": ["language-learning", "i18n", "translation", "vll"]
     }
   ]
 }
