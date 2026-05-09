@@ -15,21 +15,19 @@ PHASE 1 — BASIC WIZARD
 - Spanish
 - French
 
-After Q1, compute the language slug (lowercase, spaces → hyphens; e.g. "Mandarin Chinese" → "mandarin-chinese", "Japanese" → "japanese"). Check if `flows/<slug>.md` exists in this plugin. If it does, READ that file and follow its instructions for Q2 (script), Q3 (transliteration), and any extra language-specific questions, INSTEAD of the default script/transliteration questions below. After the language-specific flow finishes, continue with Q4 (level) and Q5 (on-by-default) below.
+After Q1, compute the language slug (lowercase, spaces → hyphens; e.g. "Mandarin Chinese" → "mandarin-chinese", "Japanese" → "japanese", "Korean" → "korean"). Check if `flows/<slug>.md` exists in this plugin.
 
-If no language-specific flow file exists, use the default branches below for Q2 and Q3.
+**If `flows/<slug>.md` exists:** READ the file and follow its instructions for the script question, the transliteration question, and any extra language-specific questions. The language flow file fully owns the language-specific portion of the wizard — do NOT also ask the inline default questions below for that language. After the flow finishes, continue with Q4 (level) and Q5 (on-by-default).
 
-**Q2 (default branches by language). Script:**
-- Mandarin Chinese: ask "Simplified or Traditional?" — save to `script`.
-- Korean: only `Hangul` — confirm with the user, save `script: "Hangul"`.
+**If no flow file exists** (currently: Spanish, French, and Other free-form), run the inline default block below for Q2 and Q3, then continue with Q4 and Q5.
+
+**Q2 (inline default — script). Only used when no flow file exists:**
 - Spanish / French: only `Latin` — save `script: "Latin"`.
-- Other: ask free-form for script.
+- Other (free-form language): ask "What script does this language use?" and save the answer free-form.
 
-**Q3 (default branches by language). Transliteration:**
-- Mandarin Chinese: ask "Show Pinyin alongside characters? (yes/no)". Save `transliteration` (boolean) and `transliterationName: "Pinyin"` if yes.
-- Korean: ask "Show Revised Romanization alongside Hangul? (yes/no)". Save `transliteration` + `transliterationName: "Revised Romanization"` if yes.
-- Spanish / French: skip — set `transliteration: false`.
-- Other: ask "Show transliteration? If yes, what's it called (e.g. Romaji, Pinyin)?". Save accordingly.
+**Q3 (inline default — transliteration). Only used when no flow file exists:**
+- Spanish / French: skip — set `transliteration: false` and omit `transliterationName`.
+- Other (free-form language): ask "Does this language use a transliteration system you'd like to see (e.g. Romaji, Pinyin)? If yes, what's it called? If no, say 'none'." Save `transliteration: true` plus `transliterationName: "<answer>"` if a name was given, else `transliteration: false`.
 
 **Q4. Base level** (single select):
 - beginner | novice | intermediate | advanced | native
