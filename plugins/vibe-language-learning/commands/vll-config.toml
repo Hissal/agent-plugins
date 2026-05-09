@@ -1,0 +1,108 @@
+description = "Configure Vibe Language Learning: language, script, level, optional advanced overrides"
+prompt = """
+Run the Vibe Language Learning configuration wizard. Use AskUserQuestion when available (Claude Code); fall back to plain prose questions otherwise.
+
+This wizard has TWO phases. Phase 1 (basic) is required. Phase 2 (advanced) is offered at the end and is optional.
+
+============================================================
+PHASE 1 — BASIC WIZARD
+============================================================
+
+**Q1. Target language** (single select; "Other" free-form is auto-added on Claude Code AskUserQuestion, otherwise prompt for it explicitly):
+- Mandarin Chinese
+- Japanese
+- Korean
+- Spanish
+- French
+
+After Q1, compute the language slug (lowercase, spaces → hyphens; e.g. "Mandarin Chinese" → "mandarin-chinese", "Japanese" → "japanese"). Check if `flows/<slug>.md` exists in this plugin. If it does, READ that file and follow its instructions for Q2 (script), Q3 (transliteration), and any extra language-specific questions, INSTEAD of the default script/transliteration questions below. After the language-specific flow finishes, continue with Q4 (level) and Q5 (on-by-default) below.
+
+If no language-specific flow file exists, use the default branches below for Q2 and Q3.
+
+**Q2 (default branches by language). Script:**
+- Mandarin Chinese: ask "Simplified or Traditional?" — save to `script`.
+- Korean: only `Hangul` — confirm with the user, save `script: "Hangul"`.
+- Spanish / French: only `Latin` — save `script: "Latin"`.
+- Other: ask free-form for script.
+
+**Q3 (default branches by language). Transliteration:**
+- Mandarin Chinese: ask "Show Pinyin alongside characters? (yes/no)". Save `transliteration` (boolean) and `transliterationName: "Pinyin"` if yes.
+- Korean: ask "Show Revised Romanization alongside Hangul? (yes/no)". Save `transliteration` + `transliterationName: "Revised Romanization"` if yes.
+- Spanish / French: skip — set `transliteration: false`.
+- Other: ask "Show transliteration? If yes, what's it called (e.g. Romaji, Pinyin)?". Save accordingly.
+
+**Q4. Base level** (single select):
+- beginner | novice | intermediate | advanced | native
+
+**Q5. On by default?** (yes/no): if yes, every new Claude Code session auto-activates VLL; if no, the user runs `/vll on` per session.
+
+After Phase 1, compute the per-level defaults:
+
+| Level | transliterationDensity | glossDensity | sentenceGlossMode |
+|-------|------------------------|--------------|-------------------|
+| beginner | always | always | none |
+| novice | always | always | none |
+| intermediate | always | non-trivial | inline-only |
+| advanced | complex | complex | trailing |
+| native | rare | rare | none |
+
+Also seed `nativeLanguage: "English"` and `scriptOptions: {}` (or whatever the language flow set, e.g. `transliterateKanjiOnly`).
+
+============================================================
+PHASE 2 — ADVANCED OVERRIDES (optional)
+============================================================
+
+Ask: "Customize default density and sentence-gloss settings? (yes/no)"
+
+If **no**, skip to "Write config" below.
+
+If **yes**, ask three more questions:
+
+**Q6. Transliteration density** — when to show transliteration:
+- always — every replacement (default for beginner/novice/intermediate)
+- non-trivial — skip the most-common words; show on everything from common-but-not-trivial up
+- complex — only complex words and above (default for advanced)
+- rare — only rare/idiomatic words (default for native)
+- never — never show transliteration (forces transliteration off)
+
+**Q7. Gloss density** — when to show the English gloss (same five tiers as Q6).
+
+**Q8. Sentence gloss mode** — for full target-language sentences:
+- trailing — keep the sentence intact, append `(English: …)` after
+- inline-only — no trailing translation; gloss only words passing the gloss-density filter
+- both — inline-gloss complex words AND append a trailing English summary
+- none — no English at all
+
+Override the defaults from Phase 1 with the user's answers.
+
+============================================================
+WRITE CONFIG
+============================================================
+
+Build the final JSON object:
+
+```json
+{
+  "configured": true,
+  "nativeLanguage": "English",
+  "targetLanguage": "<from Q1>",
+  "script": "<from Q2 / language flow>",
+  "scriptOptions": { "<from language flow if any>": "..." },
+  "transliteration": <from Q3>,
+  "transliterationName": "<from Q3, omit if transliteration false>",
+  "level": "<from Q4>",
+  "transliterationDensity": "<from Q6 or default>",
+  "glossDensity": "<from Q7 or default>",
+  "sentenceGlossMode": "<from Q8 or default>",
+  "onByDefault": <from Q5>
+}
+```
+
+Resolve the config path (create parent directory if missing):
+- Linux/macOS: `$XDG_CONFIG_HOME/vibe-language-learning/config.json` if XDG_CONFIG_HOME is set, else `~/.config/vibe-language-learning/config.json`
+- Windows: `%APPDATA%\\vibe-language-learning\\config.json`
+
+Use the Write tool to create the file with mode 0600. If a config file already exists, this overwrites it (no merge — the wizard always produces a complete config).
+
+After writing, confirm to the user with the chosen settings in a compact summary. Tell them VLL will activate at the next session start (if onByDefault) or when they run `/vll on`.
+"""
