@@ -76,7 +76,7 @@ test('LEVEL_DEFAULTS table matches spec', () => {
   }
 });
 
-test('vll-tracker /vll target-density heavy persists config', async () => {
+test('vll-tracker /vll target-density heavy persists config', () => {
   const { spawnSync } = require('child_process');
   writeRaw({ configured: true, level: 'beginner', targetLanguage: 'X', script: 'Y' });
   const trackerPath = path.join(__dirname, 'vll-tracker.js');
@@ -89,26 +89,28 @@ test('vll-tracker /vll target-density heavy persists config', async () => {
   assert.equal(cfg.targetDensity, 'heavy');
 });
 
-test('vll-tracker /vll transliteration off coerces to boolean', async () => {
+test('vll-tracker /vll transliteration off coerces to boolean', () => {
   const { spawnSync } = require('child_process');
   writeRaw({ configured: true, level: 'beginner', targetLanguage: 'X', script: 'Y', transliteration: true });
   const trackerPath = path.join(__dirname, 'vll-tracker.js');
-  spawnSync('node', [trackerPath], {
+  const proc = spawnSync('node', [trackerPath], {
     input: JSON.stringify({ prompt: '/vll transliteration off' }),
     env: { ...process.env, XDG_CONFIG_HOME: tmp }
   });
+  assert.equal(proc.status, 0);
   const cfg = loadConfig();
   assert.equal(cfg.transliteration, false);
 });
 
-test('vll-tracker rejects unknown sub-command', async () => {
+test('vll-tracker rejects unknown sub-command', () => {
   const { spawnSync } = require('child_process');
   writeRaw({ configured: true, level: 'beginner', targetLanguage: 'X', script: 'Y' });
   const trackerPath = path.join(__dirname, 'vll-tracker.js');
-  spawnSync('node', [trackerPath], {
+  const proc = spawnSync('node', [trackerPath], {
     input: JSON.stringify({ prompt: '/vll bogus heavy' }),
     env: { ...process.env, XDG_CONFIG_HOME: tmp }
   });
+  assert.equal(proc.status, 0);
   const cfg = loadConfig();
   assert.equal(cfg.level, 'beginner'); // unchanged
 });
@@ -119,14 +121,15 @@ test('missing sentenceGlossTransliteration defaults to true', () => {
   assert.equal(cfg.sentenceGlossTransliteration, true);
 });
 
-test('vll-tracker /vll sentence-gloss-translit off persists boolean', async () => {
+test('vll-tracker /vll sentence-gloss-translit off persists boolean', () => {
   const { spawnSync } = require('child_process');
   writeRaw({ configured: true, level: 'beginner', targetLanguage: 'X', script: 'Y', sentenceGlossTransliteration: true });
   const trackerPath = path.join(__dirname, 'vll-tracker.js');
-  spawnSync('node', [trackerPath], {
+  const proc = spawnSync('node', [trackerPath], {
     input: JSON.stringify({ prompt: '/vll sentence-gloss-translit off' }),
     env: { ...process.env, XDG_CONFIG_HOME: tmp }
   });
+  assert.equal(proc.status, 0);
   const cfg = loadConfig();
   assert.equal(cfg.sentenceGlossTransliteration, false);
 });
