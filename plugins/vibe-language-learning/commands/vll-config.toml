@@ -19,15 +19,26 @@ After Q1, compute the language slug (lowercase, spaces → hyphens; e.g. "Mandar
 
 **If `flows/<slug>.md` exists:** READ the file and follow its instructions for the script question, the transliteration question, and any extra language-specific questions. The language flow file fully owns the language-specific portion of the wizard — do NOT also ask the inline default questions below for that language. After the flow finishes, continue with Q4 (level) and Q5 (on-by-default).
 
-**If no flow file exists** (currently: Spanish, French, and Other free-form), run the inline default block below for Q2 and Q3, then continue with Q4 and Q5.
+**If no flow file exists**, use the smart-default branch below for Q2 and Q3 — do NOT ask boilerplate questions when the answer is obvious. Then continue with Q4 and Q5.
 
-**Q2 (inline default — script). Only used when no flow file exists:**
-- Spanish / French: only `Latin` — save `script: "Latin"`.
-- Other (free-form language): ask "What script does this language use?" and save the answer free-form.
+**Q2 + Q3 (smart default — script + transliteration). Only used when no flow file exists:**
 
-**Q3 (inline default — transliteration). Only used when no flow file exists:**
-- Spanish / French: skip — set `transliteration: false` and omit `transliterationName`.
-- Other (free-form language): ask "Does this language use a transliteration system you'd like to see (e.g. Romaji, Pinyin)? If yes, what's it called? If no, say 'none'." Save `transliteration: true` plus `transliterationName: "<answer>"` if a name was given, else `transliteration: false`.
+Use your knowledge of the chosen language to answer these two questions correctly. The rule is:
+
+- **If you are 100% certain** of the right answer based on the language alone, set the field silently and do NOT ask the user. Examples:
+  - Spanish → `script: "Latin"`, `transliteration: false`. Ask nothing.
+  - French → `script: "Latin"`, `transliteration: false`. Ask nothing.
+  - Italian, German, Portuguese, Dutch, etc. → same; Latin script, no transliteration. Ask nothing.
+
+- **If there is any uncertainty** — multiple plausible scripts, multiple common transliteration systems, regional variants, or you're not confident the language has a single dominant convention — ask the user. When you ask, use AskUserQuestion (Claude Code) or plain prose elsewhere, and always include an **Other** free-form option in addition to the concrete choices you list. Examples of cases where you should ask:
+  - Vietnamese → Latin with diacritics is standard, but some learners want a transliteration. Ask, give realistic options, include Other.
+  - Arabic → multiple transliteration systems (ALA-LC, IJMES, DIN 31635, etc.) and some learners prefer none. Ask script (Arabic vs others), ask transliteration with multiple choices + Other.
+  - Hindi → Devanagari is dominant, but multiple transliteration schemes exist (IAST, Hunterian, ITRANS). Ask transliteration with options + Other.
+  - A free-form "Other" language the user typed that you don't recognize → ask both script and transliteration, include Other on each.
+
+When asking, make the option labels descriptive and include the most common choices for that language. Save the user's answer to `script` (free-form string) and `transliteration` + `transliterationName` (when applicable). For "no transliteration," save `transliteration: false` and omit `transliterationName`.
+
+If unsure whether you're certain, **default to asking**. Better to confirm than to silently pick wrong.
 
 **Q4. Base level** (single select):
 - beginner | novice | intermediate | advanced | native
