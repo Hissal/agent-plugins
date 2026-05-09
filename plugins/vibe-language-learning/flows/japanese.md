@@ -13,15 +13,30 @@ Ask (single select):
 
 Save to `script`.
 
-## Q: Transliteration (Romaji)
+## Q: Transliteration system
 
-Ask: "Show Romaji alongside Japanese?"
-- **Yes** — Romaji shown per the transliteration density tier.
-- **No** — never show Romaji.
+Ask (single select):
+- **Romaji** — Latin-alphabet transliteration (e.g. `kanji`).
+- **Kana reading** — only available when script is `Mixed (kanji + kana, natural)`. Shows the kana reading of kanji words (e.g. `漢字 (かんじ, kanji)`). For words that are already pure kana, no kana channel is shown (would just repeat the word).
+- **None** — never show transliteration.
 
-Save to `transliteration` (boolean) and `transliterationName: "Romaji"` if true.
+If the user picked **Romaji**:
+- Save `transliteration: true`
+- Save `transliterationName: "Romaji"`.
+- Continue to the **Kanji-only Romaji** question below (only when script is `Mixed (kanji + kana, natural)`).
 
-## Q: Kanji-only Romaji (only ask when script is "Mixed (kanji + kana, natural)" AND transliteration = yes)
+If the user picked **Kana reading**:
+- Save `transliteration: true`
+- Save `transliterationName: "Kana reading"`.
+- Save `scriptOptions.transliterateKanjiOnly: true` automatically (kana words have no kana channel — this flag drives that behavior in the model and statusline).
+- Skip the kanji-only follow-up question (it's implied).
+
+If the user picked **None**:
+- Save `transliteration: false`
+- Omit `transliterationName`.
+- Skip the kanji-only follow-up question.
+
+## Q: Kanji-only Romaji (only ask when transliteration = Romaji AND script = "Mixed (kanji + kana, natural)")
 
 Ask: "Show Romaji only on kanji words, or on all Japanese words?"
 - **Kanji only** — kana words appear bare; only kanji words get Romaji. Common preference for intermediate learners who can already read kana.
@@ -37,6 +52,13 @@ Save to `scriptOptions.transliterateKanjiOnly` (true if "Kanji only", else false
 - "Mixed kana-only" means avoid kanji entirely — render content words in
   hiragana and loanwords in katakana.
 - "Hiragana only" means render everything in hiragana including loanwords.
-- When `scriptOptions.transliterateKanjiOnly` is true and a replacement is
-  pure kana, omit the Romaji from that replacement even if the transliteration
-  density tier would otherwise include it.
+- When `transliterationName` is **Romaji** and `scriptOptions.transliterateKanjiOnly` is true,
+  pure-kana replacements omit the Romaji even if the transliteration density tier
+  would otherwise include it.
+- When `transliterationName` is **Kana reading**, show the kana reading only for kanji
+  words. Pure-kana replacements appear bare (no kana channel — it would just repeat
+  the word). The kanji-only constraint is implicit and always applies.
+- Format examples:
+  - Romaji, all words: `漢字 (kanji, character)`, `寿司 (sushi, sushi)`, `です (desu, is)`
+  - Romaji, kanji-only: `漢字 (kanji, character)`, `です (is)` (no Romaji on pure kana)
+  - Kana reading: `漢字 (かんじ, character)`, `です (is)` (no kana channel for pure kana)
